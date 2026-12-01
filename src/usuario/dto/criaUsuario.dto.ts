@@ -1,4 +1,4 @@
-import { IsBoolean, IsDefined, IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsBoolean, IsDate, IsDefined, IsEmail, IsNotEmpty, IsNumber, IsString, MinLength } from 'class-validator';
 
 export class criaUsuarioDTO {
 
@@ -36,9 +36,4 @@ export class criaUsuarioDTO {
   @IsNotEmpty()
   @IsDefined()
   isUsuario: boolean;
-
-  @IsBoolean()
-  @IsNotEmpty()
-  @IsDefined()
-  isOng: boolean
 }

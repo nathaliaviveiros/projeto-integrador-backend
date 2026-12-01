@@ -7,16 +7,16 @@ import {
   Post,
   Put,
 } from '@nestjs/common';
-import { adocaoCadastrados } from './adocao.service.js';
+import { adocaoService } from './adocao.service.js';
 import { criaAdocaoDTO } from './dto/criaAdocao.dto.js';
 
 
 @Controller('/adocao')
 export class AdocaoController {
-  constructor(private adocao: adocaoCadastrados) {}
- 
- 
-  @Post()
+  constructor(private adocao: adocaoService) { }
+
+
+  @Post('/nova')
   async cadastroAdocao(@Body() dadosAdocao: criaAdocaoDTO) {
     let retorno = this.adocao.adicionaAdocao(dadosAdocao);
     if (retorno) {
@@ -31,7 +31,7 @@ export class AdocaoController {
       };
     }
   }
- 
+
   @Get()
   async retornarAdocao() {
     return {
@@ -39,12 +39,12 @@ export class AdocaoController {
       usuarios: this.adocao.retornarAdocao(),
     };
   }
- 
+
   @Get('/:id')
   async retornarAdocaoID(@Param('id') id: string) {
     // fazer consulta por id
     let resultado = this.adocao.retornarAdocaoPorID(id);
- 
+
     if (resultado) {
       return {
         message: 'Adoção localizado',
@@ -57,7 +57,7 @@ export class AdocaoController {
       };
     }
   }
- 
+
   @Delete('/:id')
   async removeAdocao(@Param('id') id: string) {
     const adocaoRemovido = await this.adocao.apagaAdocao(id);

@@ -5,35 +5,40 @@ export class Usuario {
   nome: string;
   email: string;
   senha: string;
-  confirmarSenha:string
+  confirmarSenha: string
   cpf: string;
   dataNascimento: string;
   telefone: string;
-  isUsuario:boolean;
-  isOng:boolean;
+  isUsuario: boolean;
+  dataCriacao: Date;
 
   constructor(
-  id: string,
-  nome: string,
-  email: string,
-  senha: string,
-  confirmarSenha:string,
-  cpf: string,
-  dataNascimento: string,
-  telefone: string,
-  isUsuario:boolean,
-  isOng:boolean
+    id: string,
+    nome: string,
+    email: string,
+    senha: string,
+    confirmarSenha: string,
+    cpf: string,
+    dataNascimento: string,
+    telefone: string,
+    isUsuario: boolean,
+    dataCriacao: Date
   ) {
     this.id = id;
     this.nome = nome;
     this.email = email;
-    this.senha = senha;
+    this.criarSenha(senha);
     this.confirmarSenha = confirmarSenha;
     this.cpf = cpf;
     this.dataNascimento = dataNascimento;
     this.telefone = telefone;
     this.isUsuario = isUsuario;
-    this.isOng = isOng;
+    this.dataCriacao = dataCriacao
+  }
+
+  criarSenha(senha: string) {
+    const saltOrRounds = 10;
+    this.senha = bcrypt.hashSync(senha, saltOrRounds);
   }
 
   trocaSenha(senha: string) {

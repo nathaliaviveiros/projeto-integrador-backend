@@ -1,31 +1,49 @@
-import { IsEmail, IsNumber, IsString, MinLength } from 'class-validator';
- 
+import { IsBoolean, IsDefined, IsEmail, IsNotEmpty, IsNumber, IsString, MinLength } from 'class-validator';
+
 export class criaOngDTO {
 
   @IsString()
-    nome!: string;
+  @IsNotEmpty()
+  nome: string;
 
   @IsString()
-    razaosocial: string;
+  @IsNotEmpty()
+  razaosocial: string;
 
   @IsString()
-    cnpj: string;
-  
+  @IsNotEmpty()
+  cnpj: string;
+
   @IsEmail()
   @IsString()
+  @IsNotEmpty()
   email!: string;
 
   @MinLength(6)
   @IsString()
-    senha: string;
+  @IsNotEmpty()
+  senha: string;
+
+  @MinLength(6)
+  @IsString()
+  @IsNotEmpty()
+  confirmarSenha: string;
 
   @IsString()
-    telefone: string;
+  @IsNotEmpty()
+  telefone: string;
 
   @IsString()
-    cidade: string;
+  @IsNotEmpty()
+  cidade: string;
 
   @IsString()
-    endereco: string;
- 
+  @IsNotEmpty()
+  endereco: string;
+
+  @IsBoolean()
+  @IsNotEmpty()
+  @IsDefined()
+  isOng: boolean
+
 }

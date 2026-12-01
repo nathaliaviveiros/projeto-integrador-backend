@@ -10,6 +10,8 @@ export class Ong {
   telefone: string;
   cidade: string;
   endereco: string;
+  isOng:boolean;
+  dataCriacao:Date
 
   constructor(
     id: string,
@@ -21,6 +23,8 @@ export class Ong {
     telefone: string,
     cidade: string,
     endereco: string,
+    isOng:boolean,
+    dataCriacao:Date
   ) {
     this.id = id;
     this.nome = nome;
@@ -31,6 +35,8 @@ export class Ong {
     this.telefone = telefone;
     this.cidade = cidade;
     this.endereco = endereco;
+    this.isOng = isOng;
+    this.dataCriacao = dataCriacao
   }
 
   trocaSenha(senha: string) {

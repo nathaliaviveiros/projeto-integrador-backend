@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
   Post,
   Put,
@@ -11,11 +12,27 @@ import { usuariosService } from './usuario.service.js';
 import { criaUsuarioDTO } from './dto/criaUsuario.dto.js';
 import { alteraUsuarioDTO } from './dto/alteraUsuario.dto.js';
 import { LoginUsuarioDTO } from './dto/login.dto.js';
- 
-@Controller('/usuarios')
+
+@Controller('/usuario')
 export class UsuarioController {
-  constructor(private usuarios: usuariosService) {}
- 
+  constructor(private usuarios: usuariosService) { }
+
+  @Post('/cadastro')
+  async cadastroUsuario(@Body() dadosUsuario: criaUsuarioDTO) {
+    let retorno = this.usuarios.cadastrarUsuario(dadosUsuario);
+    if (retorno) {
+      return {
+        message: 'Cadastro efetuado com sucesso!',
+        id: retorno,
+      };
+    } else {
+      return {
+        message: 'cadastro não efetuado',
+        id: null,
+      };
+    }
+  }
+
   @Post('/login')
   async loginUsuario(@Body() login: LoginUsuarioDTO) {
     const usuario = await this.usuarios.validaLogin(login.email, login.senha);
@@ -26,6 +43,7 @@ export class UsuarioController {
           id: usuario.id,
           nome: usuario.nome,
           email: usuario.email,
+          role: "USUARIO",
           cpf: usuario.cpf,
           dataNascimento: usuario.dataNascimento,
           telefone: usuario.telefone,
@@ -38,39 +56,24 @@ export class UsuarioController {
       };
     }
   }
- 
-  @Post('/cadastro')
-  async cadastroUsuario(@Body() dadosUsuario: criaUsuarioDTO) {
-    let retorno = this.usuarios.cadastrarUsuario(dadosUsuario);
-    if (retorno) {
-      return {
-        message: 'cadastro efetuado com sucesso',
-        id: retorno,
-      };
-    } else {
-      return {
-        message: 'cadastro não efetuado',
-        id: null,
-      };
-    }
-  }
- 
+
+
   @Get()
   async retornarUsuarios() {
     return {
-      message: 'Consulta efetuada',
+      message: 'Consulta de todos os usuarios efetuada',
       usuarios: this.usuarios.retornarUsuarios(),
     };
   }
- 
+
   @Get('/:id')
   async retornarUsuarioID(@Param('id') id: string) {
     // fazer consulta por id
     let resultado = this.usuarios.retornarUsuarioPorID(id);
- 
+
     if (resultado) {
       return {
-        message: 'usuario localizado',
+        message: 'usuario com id unico localizado',
         id: resultado,
       };
     } else {
@@ -80,7 +83,7 @@ export class UsuarioController {
       };
     }
   }
- 
+
   @Put('/:id')
   async atualizaUsuario(
     @Param('id') id: string,
@@ -99,10 +102,10 @@ export class UsuarioController {
       };
     }
   }
- 
+
   @Delete('/:id')
   async removeUsuario(@Param('id') id: string) {
-    const usuarioRemovido = await this.usuarios.apagaUsuario(id);
+    const usuarioRemovido = await this.usuarios.apagaUsuarioPorId(id);
     return {
       usuario: usuarioRemovido,
       message: 'Usuario removido.',

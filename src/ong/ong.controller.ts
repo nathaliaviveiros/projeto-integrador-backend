@@ -12,11 +12,28 @@ import { criaOngDTO } from './dto/criaOng.dto.js';
 import { LoginOngDTO } from './dto/loginOng.dto.js';
 import { alteraOngDTO } from './dto/alteraOng.dto.js';
 
- 
+
 @Controller('/ong')
 export class OngController {
-  constructor(private ong: ongCadastrados) {}
- 
+  constructor(private ong: ongCadastrados) { }
+
+
+  @Post('/cadastro')
+  async cadastroOng(@Body() dadosOng: criaOngDTO) {
+    let retorno = this.ong.adicionaOng(dadosOng);
+    if (retorno) {
+      return {
+        message: 'cadastro efetuado com sucesso',
+        id: retorno,
+      };
+    } else {
+      return {
+        message: 'cadastro não efetuado',
+        id: null,
+      };
+    }
+  }
+
   @Post('/login')
   async loginOng(@Body() login: LoginOngDTO) {
     const ong = await this.ong.validaLogin(login.email, login.senha);
@@ -42,23 +59,7 @@ export class OngController {
       };
     }
   }
- 
-  @Post()
-  async cadastroOng(@Body() dadosOng: criaOngDTO) {
-    let retorno = this.ong.adicionaOng(dadosOng);
-    if (retorno) {
-      return {
-        message: 'cadastro efetuado com sucesso',
-        id: retorno,
-      };
-    } else {
-      return {
-        message: 'cadastro não efetuado',
-        id: null,
-      };
-    }
-  }
- 
+
   @Get()
   async retornarOng() {
     return {
@@ -66,12 +67,12 @@ export class OngController {
       usuarios: this.ong.retornarOng(),
     };
   }
- 
+
   @Get('/:id')
   async retornarOngID(@Param('id') id: string) {
     // fazer consulta por id
     let resultado = this.ong.retornarOngPorID(id);
- 
+
     if (resultado) {
       return {
         message: 'Ong localizado',
@@ -84,7 +85,7 @@ export class OngController {
       };
     }
   }
- 
+
   @Put('/:id')
   async atualizaOng(
     @Param('id') id: string,
@@ -103,7 +104,7 @@ export class OngController {
       };
     }
   }
- 
+
   @Delete('/:id')
   async removeOng(@Param('id') id: string) {
     const usuarioRemovido = await this.ong.apagaOng(id);

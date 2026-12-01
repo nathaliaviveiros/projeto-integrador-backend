@@ -4,9 +4,9 @@ import { NovoPetDTO } from './dto/adicionarPet.dto.js';
 
 @Controller('/pet')
 export class PetController {
-  constructor(private pets: petService) {}
+  constructor(private pets: petService) { }
 
-  @Post()
+  @Post('/novo')
   async adicionarNovoPet(@Body() dados: NovoPetDTO) {
     const novoPet = await this.pets.adicionarPet(dados);
     if (!novoPet) {
@@ -23,7 +23,7 @@ export class PetController {
   @Get()
   async buscarTodosPetsCadastrados() {
     return {
-      message: 'Consulta efetuada',
+      message: 'Consulta de todos os pets efetuada',
       pets: this.pets.buscarTodosPets(),
     };
   }
@@ -34,12 +34,12 @@ export class PetController {
 
     if (busca) {
       return {
-        message: 'usuario localizado',
+        message: 'consulta de pet por id localizado',
         id: busca.id,
       };
     } else {
       return {
-        message: 'usuario não localizado',
+        message: 'pet não localizado',
         id: null,
       };
     }
@@ -47,10 +47,10 @@ export class PetController {
 
   @Delete('/:id')
   async deletarPetPorId(@Param('id') id: string) {
-    const buscaPet = await this.deletarPetPorId(id);
-
+    const petRemovido = await this.pets.deletarPetPorId(id);
     return {
-      message: 'Pet excluído.',
+      usuario: petRemovido,
+      message: 'Pet removido.',
     };
   }
 }
